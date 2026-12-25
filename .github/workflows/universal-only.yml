@@ -6,7 +6,7 @@ on:
 jobs:
   universal:
     name: macOS universal
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - name: Collect the slices
         uses: actions/download-artifact@v4
