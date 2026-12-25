@@ -1,6 +1,6 @@
 # Vocal Suite
 
-**Version 0.2.0-alpha.1** · GPL-3.0-or-later
+**Version 0.2.2-alpha.1** · GPL-3.0-or-later
 
 ![Vocal Suite](docs/vocal-suite.png)
 
@@ -93,6 +93,21 @@ point. **Modern Metal Lead** is the flagship rock/metal preset.
   tone, width, ducking and mix.
 - **OUT** — ±18 dB trim, a zero-latency safety limiter with a −6…0 dBFS
   ceiling control, and a limiter GR meter.
+
+## REAPER embedded mixer UI
+
+In REAPER, right-click Vocal Suite in the FX list (or its title bar) and choose
+**Show embedded UI in MCP** to place a vertical vocal console strip inline in
+the mixer, or **Show embedded UI in TCP** for the track panel.  The strip
+requests a tall slot and fills whatever height REAPER makes available.  At
+normal mixer-strip width it uses a single-column list with large knobs, labels
+and live values, plus a right-hand scrollbar; wider embedded areas (140 px+)
+switch to the compact multi-column strip.  All ten stages are stacked in chain
+order: INPUT, GATE, COMP, TONE, DRIVE, DE-ESS, DOUBLE, ECHO, SPACE and OUTPUT,
+with the output fader, output meters, compressor GR and limiter GR at the
+bottom.  Drag knobs/faders, wheel to scroll, double-click a knob/fader to reset
+it, or double-click the strip header/background to open the full editor in a
+floating window.
 
 ## Presets
 

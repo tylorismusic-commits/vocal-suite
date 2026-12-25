@@ -1,7 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.2.2-alpha.1 — 2026-12-25
 
+- REAPER embedded TCP/MCP UI (`cockos.reaper_embedui`): stacked vertical vocal
+  strip for all ten stages (INPUT/GATE/COMP/TONE/DRIVE/DE-ESS/DOUBLE/ECHO/SPACE/
+  OUTPUT), tall auto-filling slot, single-column list at mixer width, compact
+  grid when wider, draggable scrollbar, live output meters plus compressor and
+  limiter GR, and double-click-empty-area to open the full editor.
 - Echo and Space Mix default to 15% while both pages stay off, so switching a
   page on is immediately audible.
 - The Compare button slowly breathes while engaged so the DRY state is obvious.
