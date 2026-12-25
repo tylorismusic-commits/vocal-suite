@@ -37,7 +37,9 @@ set(LV2_DIR "${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_LIBDIR}/lv2"
 
 find_package(PkgConfig REQUIRED)
 find_package(Threads REQUIRED)
-pkg_check_modules(LV2 REQUIRED IMPORTED_TARGET lv2)
+if(NOT APPLE)
+  pkg_check_modules(LV2 REQUIRED IMPORTED_TARGET lv2)
+endif()
 pkg_check_modules(CAIRO REQUIRED IMPORTED_TARGET cairo)
 pkg_check_modules(FREETYPE REQUIRED IMPORTED_TARGET freetype2)
 option(SUITE_NO_X11 "Skip X11 editor targets (portable subset)" OFF)
@@ -228,8 +230,9 @@ install(FILES ${VOCAL_RESOURCE_FILES}
 endif()  # SUITE_X11
 
 # ---------------------------------------------------------------------------
-# LV2
+# LV2 (Linux only; macOS ships CLAP, VST3 and AU)
 # ---------------------------------------------------------------------------
+if(NOT APPLE)
 set(LV2_BUNDLE_DIR "${CMAKE_BINARY_DIR}/lv2/vocal-suite.lv2")
 
 add_library(vocal_suite_lv2 MODULE src/vocal_suite_lv2.cpp)
@@ -295,6 +298,7 @@ install(FILES
   assets/fonts/Jost-ExtraBold.ttf
   assets/fonts/OFL.txt
   DESTINATION "${LV2_DIR}/vocal-suite.lv2")
+endif()  # NOT APPLE
 
 # ---------------------------------------------------------------------------
 # Tests
@@ -332,7 +336,7 @@ add_test(NAME vocal_clap_host
   COMMAND vocal_clap_host_test "${CMAKE_BINARY_DIR}/clap/VocalSuite.clap")
 endif()  # SUITE_X11
 
-if(LILV_FOUND)
+if(NOT APPLE AND LILV_FOUND)
   add_executable(vocal_lv2_host_test test/lv2_host_test.cpp)
   target_include_directories(vocal_lv2_host_test PRIVATE
     "${CMAKE_SOURCE_DIR}/src" ${PKG_CONFIG_LV2_INCLUDE_DIRS})
@@ -351,7 +355,7 @@ if(LILV_FOUND)
   add_test(NAME vocal_lv2_tempo
     COMMAND vocal_lv2_tempo_test "${LV2_BUNDLE_DIR}")
   target_compile_options(vocal_lv2_tempo_test PRIVATE -UNDEBUG)
-endif()
+endif()  # LILV_FOUND
 
 if(SUITE_X11)
 find_program(XVFB_RUN xvfb-run)
@@ -398,7 +402,9 @@ target_compile_options(vocal_engine_test PRIVATE -UNDEBUG)
 
 target_compile_options(vocal_panel_test PRIVATE -UNDEBUG)
 
-target_compile_options(vocal_lv2_host_test PRIVATE -UNDEBUG)
+if(TARGET vocal_lv2_host_test)
+  target_compile_options(vocal_lv2_host_test PRIVATE -UNDEBUG)
+endif()
 
 if(SUITE_X11)
   target_compile_options(vocal_clap_host_test PRIVATE -UNDEBUG)
